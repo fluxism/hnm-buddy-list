@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HNM Buddy List</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="win">
+    <div class="titlebar">
+      <div class="title-left">
+        <img src="../icons/icon16.png" width="14" height="14" alt="HNM">
+        <span>HNM Buddy List</span>
+      </div>
+      <span class="badge-hn">HN</span>
+    </div>
+
+    <div class="body">
+      <div id="status-box" class="status-box">Checking current tab...</div>
+
+      <div id="online-section" class="section" style="display:none;">
+        <div class="section-title">Online in This Thread (click to jump):</div>
+        <div id="online-list" class="listbox"></div>
+      </div>
+
+      <div class="section">
+        <label class="label" for="quick-add-input">Quick Add HN Buddy:</label>
+        <div class="row">
+          <input id="quick-add-input" type="text" class="input" placeholder="HN username (e.g. pg)">
+          <button id="quick-add-btn" type="button" class="btn primary">+ Add</button>
+        </div>
+        <div id="add-feedback" class="feedback"></div>
+      </div>
+
+      <div class="actions">
+        <button id="toggle-win-btn" type="button" class="btn primary">Show / Hide Overlay</button>
+        <button id="reset-pos-btn" type="button" class="btn">Reset Position</button>
+      </div>
+
+      <div id="open-hn-wrap" class="open-hn" style="display:none;">
+        <button id="open-hn-btn" type="button" class="btn primary full">Open Hacker News</button>
+      </div>
+    </div>
+
+    <div class="statusbar">
+      <span id="footer-count">0 followed buddies</span>
+      <span>v1.0.0</span>
+    </div>
+  </div>
+
+  <script src="constants.js"></script>
+  <script src="storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "HNM — Hacker News Buddy List",
+  "version": "1.0.0",
+  "description": "Classic 90s instant-messenger-styled Buddy List overlay for Hacker News — follow HN users, see who commented on the open thread, and double-click to jump to their next comment.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "HNM Buddy List",
+    "default_popup": "src/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://news.ycombinator.com/*"
+      ],
+      "js": [
+        "src/constants.js",
+        "src/storage.js",
+        "src/sounds.js",
+        "src/hn-dom.js",
+        "src/aim-styles.js",
+        "src/ui-dialogs.js",
+        "src/ui-buddylist.js",
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
